@@ -1,0 +1,6 @@
+.reveal,
+[data-stagger] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+}

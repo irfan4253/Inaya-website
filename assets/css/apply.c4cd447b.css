@@ -1,0 +1,152 @@
+@layer tokens, base, layout, components, utilities, motion, pages;
+/* 30-components/apply.css */
+@layer components {
+.apply-hero {
+margin-block-start: 1.1rem;
+}
+.apply-aside {
+justify-content: center;
+inline-size: 100%;
+}
+[data-tpl="inner"] .program-aside > [data-review="apply"] {
+order: -1;
+}
+.apply-band {
+position: relative;
+overflow: hidden;
+isolation: isolate;
+padding-block: clamp(3rem, 7vw, 5rem);
+background:
+radial-gradient(circle at 10% 15%, color-mix(in srgb, var(--light) 38%, transparent), transparent 42%),
+radial-gradient(circle at 92% 95%, color-mix(in srgb, var(--sky) 45%, transparent), transparent 48%),
+linear-gradient(120deg, var(--dark), var(--sea) 62%, var(--sky));
+color: var(--white);
+}
+.apply-band::before,
+.apply-band::after {
+content: "";
+position: absolute;
+z-index: -1;
+border: 1px solid color-mix(in srgb, var(--white) 22%, transparent);
+border-radius: 50%;
+pointer-events: none;
+}
+.apply-band::before {
+inline-size: 420px;
+block-size: 420px;
+inset-block-start: -210px;
+inset-inline-end: -120px;
+}
+.apply-band::after {
+inline-size: 260px;
+block-size: 260px;
+inset-block-start: -130px;
+inset-inline-end: -40px;
+}
+.apply-band-inner {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 1.6rem 2.5rem;
+}
+.apply-band-t {
+flex: 1 1 26rem;
+}
+.apply-band h2 {
+margin: 0;
+color: var(--white);
+font-size: var(--fs-h2);
+font-weight: 700;
+line-height: 1.35;
+text-wrap: balance;
+}
+.apply-band p {
+margin-block-start: 0.6rem;
+color: var(--on-dark-82);
+font-size: var(--fs-lead);
+}
+.apply-band .btn.btn-white {
+position: relative;
+min-block-size: 3.75rem;
+padding: 1rem 2.4rem;
+font-size: 1.25rem;
+font-weight: 700;
+}
+.apply-band .btn .btn-ico {
+inline-size: 22px;
+block-size: 22px;
+}
+@media (width <= 640px) {
+.apply-band .btn.btn-white {
+justify-content: center;
+inline-size: 100%;
+}
+}
+@media (prefers-reduced-motion: no-preference) {
+.apply-band .btn::after {
+content: "";
+position: absolute;
+inset: -6px;
+border: 2px solid color-mix(in srgb, var(--white) 75%, transparent);
+border-radius: inherit;
+pointer-events: none;
+animation: apply-pulse 2.4s var(--ease-out) infinite;
+}
+.apply-band .btn:hover {
+transform: translateY(-3px) scale(1.03);
+}
+@keyframes apply-pulse {
+0% {
+opacity: 0.9;
+transform: scale(0.96);
+}
+70%,
+100% {
+opacity: 0;
+transform: scale(1.14);
+}
+}
+}
+.apply-sticky {
+position: fixed;
+inset-block-end: calc(20px + env(safe-area-inset-bottom, 0px));
+inset-inline-start: calc(20px + env(safe-area-inset-left, 0px));
+z-index: var(--z-fab);
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+min-block-size: 48px;
+padding-inline: 1.1rem 1.3rem;
+border-radius: var(--radius-pill);
+background: var(--light);
+color: var(--dark);
+font-weight: 700;
+box-shadow: var(--shadow-btn);
+}
+@supports (animation-timeline: scroll()) {
+.apply-sticky {
+animation: apply-sticky-in linear both;
+animation-timeline: scroll(root);
+animation-range: 0 600px;
+}
+@keyframes apply-sticky-in {
+0%,
+90% {
+opacity: 0;
+transform: translateY(16px);
+visibility: hidden;
+}
+100% {
+opacity: 1;
+transform: none;
+visibility: visible;
+}
+}
+}
+@media (width < 480px) {
+.apply-sticky {
+inset-block-end: calc(72px + env(safe-area-inset-bottom, 0px));
+}
+}
+}

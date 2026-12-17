@@ -1,0 +1,22 @@
+# كليات العناية الطبية — https://inaya.edu.sa
+# AI crawlers are allowed by default (D-39).
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://inaya.edu.sa/sitemap.xml
