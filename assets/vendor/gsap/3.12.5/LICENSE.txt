@@ -1,0 +1,14 @@
+# GSAP 3.12.5 — Standard "no charge" license
+
+These files are the official gsap@3.12.5 npm distribution (`dist/gsap.min.js`,
+`dist/ScrollTrigger.min.js`), self-hosted per (A-19)
+and — no CDN at runtime.
+
+License (as published in the package manifest and at
+https://gsap.com/standard-license):
+
+    Standard "no charge" license: https://gsap.com/standard-license.
+    Club GSAP members get more: https://gsap.com/licensing/.
+
+Copyright (c) GreenSock / Webflow, Inc. All rights reserved.
+See https://gsap.com/standard-license for the full terms.
